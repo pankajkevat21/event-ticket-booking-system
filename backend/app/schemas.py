@@ -1,4 +1,5 @@
-from typing import Literal
+from datetime import datetime
+from typing import Literal, Optional
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -27,3 +28,36 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+class EventCreate(BaseModel):
+    event_code: str = Field(..., min_length=1, max_length=50)
+    name: str = Field(..., min_length=1, max_length=200)
+    venue: str = Field(..., min_length=1, max_length=200)
+    category: str = Field(..., min_length=1, max_length=100)
+    date_time: datetime
+    ticket_price: float = Field(..., ge=0)
+    seats_available: int = Field(..., ge=0)
+
+
+class EventUpdate(BaseModel):
+    event_code: Optional[str] = Field(None, min_length=1, max_length=50)
+    name: Optional[str] = Field(None, min_length=1, max_length=200)
+    venue: Optional[str] = Field(None, min_length=1, max_length=200)
+    category: Optional[str] = Field(None, min_length=1, max_length=100)
+    date_time: Optional[datetime] = None
+    ticket_price: Optional[float] = Field(None, ge=0)
+    seats_available: Optional[int] = Field(None, ge=0)
+
+
+class EventResponse(BaseModel):
+    id: int
+    event_code: str
+    name: str
+    venue: str
+    category: str
+    date_time: datetime
+    ticket_price: float
+    seats_available: int
+
+    model_config = {"from_attributes": True}
