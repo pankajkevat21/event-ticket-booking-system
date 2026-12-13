@@ -5,7 +5,6 @@ from app.database import Base, engine
 from app.routers import auth_router, events_router
 
 Base.metadata.create_all(bind=engine)
-Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Event Ticket Booking System API", version="1.0.0")
 
